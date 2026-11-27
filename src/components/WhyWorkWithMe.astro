@@ -18,71 +18,154 @@ import { whyChooseMe } from '../data/projects';
     </div>
 
     <p class="text-xs sm:text-sm text-[#888888] leading-relaxed max-w-md sm:text-right">
-      A proven digital marketing framework combining strategic organic visibility, high-impact creatives, and data-backed conversion optimization.
+      Hover over each vertical card to unfold my marketing strategy, conversion metrics, and multi-channel campaign execution.
     </p>
   </div>
 
-  <!-- 4-Card Grid -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8" id="why-choose-me-grid">
-    {whyChooseMe.map((item) => (
-      <div class="why-card group flex flex-col justify-between p-7 sm:p-8 rounded-2xl bg-[#0F0F0F] border border-[#222222] hover:border-[#D92323]/60 hover:-translate-y-1.5 transition-all duration-300 shadow-xl relative overflow-hidden">
-        
-        <!-- Subtle Ambient Crimson Glow on Hover -->
-        <div class="absolute -top-10 -right-10 w-28 h-28 bg-[#D92323]/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+  <!-- Interactive Horizontal Accordion Container -->
+  <div
+    class="flex flex-col lg:flex-row gap-4 pt-8 w-full min-h-[480px] lg:h-[480px]"
+    id="why-accordion-container"
+  >
+    {whyChooseMe.map((item, index) => (
+      <div
+        class={`why-accordion-card group relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-[#0F0F0F] border border-[#222222] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer overflow-hidden flex-1 ${
+          index === 0
+            ? 'lg:flex-[2.8] border-[#D92323]/70 bg-[#130E0E] is-active shadow-[0_10px_35px_rgba(217,35,35,0.18)]'
+            : 'lg:flex-1'
+        }`}
+        data-index={index}
+      >
+        <!-- Ambient Crimson Hover Glow -->
+        <div class="card-ambient-glow absolute -top-12 -right-12 w-36 h-36 bg-[#D92323]/15 rounded-full blur-2xl transition-opacity duration-500 pointer-events-none opacity-0 group-[.is-active]:opacity-100"></div>
 
-        <div>
-          <!-- Top: Icon & Index -->
-          <div class="flex items-center justify-between">
-            <div class="w-12 h-12 rounded-xl bg-[#141414] border border-[#242424] group-hover:border-[#D92323]/40 group-hover:bg-[#D92323]/10 flex items-center justify-center transition-all duration-300">
-              {item.icon === 'arrow-up-right' && (
-                <svg class="w-6 h-6 text-[#D92323] group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H9M17 7V15" />
-                </svg>
-              )}
-              {item.icon === 'asterisk' && (
-                <svg class="w-6 h-6 text-[#D92323] group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 3v18M3 12h18M5.636 5.636l12.728 12.728M5.636 18.364L18.364 5.636" />
-                </svg>
-              )}
-              {item.icon === 'target' && (
-                <svg class="w-6 h-6 text-[#D92323] group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9" stroke-width="2.2" />
-                  <circle cx="12" cy="12" r="4" stroke-width="2.2" />
-                  <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-                </svg>
-              )}
-              {item.icon === 'arrows-horizontal' && (
-                <svg class="w-6 h-6 text-[#D92323] group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18" />
-                </svg>
-              )}
-            </div>
-
-            <span class="text-[10px] font-bold text-[#444444] group-hover:text-[#D92323] transition-colors tracking-widest font-mono">
-              {item.id}
-            </span>
+        <!-- TOP BAR: Icon + Index -->
+        <div class="flex items-center justify-between w-full relative z-10 shrink-0">
+          <div class="card-icon-box w-12 h-12 rounded-xl bg-[#141414] border border-[#242424] flex items-center justify-center shrink-0 transition-all duration-300 group-[.is-active]:border-[#D92323] group-[.is-active]:bg-[#D92323]/15">
+            {item.icon === 'arrow-up-right' && (
+              <svg class="w-6 h-6 text-[#D92323] transition-transform duration-300 group-[.is-active]:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H9M17 7V15" />
+              </svg>
+            )}
+            {item.icon === 'asterisk' && (
+              <svg class="w-6 h-6 text-[#D92323] transition-transform duration-300 group-[.is-active]:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 3v18M3 12h18M5.636 5.636l12.728 12.728M5.636 18.364L18.364 5.636" />
+              </svg>
+            )}
+            {item.icon === 'target' && (
+              <svg class="w-6 h-6 text-[#D92323] transition-transform duration-300 group-[.is-active]:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" stroke-width="2.2" />
+                <circle cx="12" cy="12" r="4" stroke-width="2.2" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+            )}
+            {item.icon === 'arrows-horizontal' && (
+              <svg class="w-6 h-6 text-[#D92323] transition-transform duration-300 group-[.is-active]:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18" />
+              </svg>
+            )}
           </div>
 
-          <!-- Title & Description -->
-          <div class="mt-7">
-            <h3 class="font-display font-bold text-xl sm:text-2xl text-[#F5F5F5] group-hover:text-white transition-colors duration-200 tracking-wide uppercase leading-tight">
-              {item.title}
-            </h3>
-            <p class="text-xs sm:text-sm text-[#888888] group-hover:text-[#AAAAAA] leading-relaxed mt-3.5 transition-colors duration-200">
-              {item.description}
-            </p>
-          </div>
+          <span class="card-id text-xs font-mono font-bold tracking-widest text-[#555555] transition-colors duration-300 group-[.is-active]:text-[#D92323]">
+            {item.id}
+          </span>
         </div>
 
-        <!-- Subtle bottom accent line -->
-        <div class="mt-8 pt-4 border-t border-[#1A1A1A] flex items-center justify-between">
-          <span class="text-[9px] font-semibold tracking-widest text-[#555555] uppercase group-hover:text-[#888888] transition-colors">
-            CORE VALUE
+        <!-- COLLAPSED / VERTICAL SLIT VIEW (Visible when card is narrow on desktop) -->
+        <div class="card-collapsed-label absolute inset-x-0 top-20 bottom-16 flex-col items-center justify-center hidden lg:flex pointer-events-none transition-all duration-300 group-[.is-active]:opacity-0 group-[.is-active]:pointer-events-none">
+          <span class="font-display font-black text-sm tracking-[0.25em] text-[#777777] uppercase [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
+            {item.title}
           </span>
-          <div class="w-2 h-2 rounded-full bg-[#222222] group-hover:bg-[#D92323] transition-colors duration-300"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-[#333333] mt-4"></div>
+        </div>
+
+        <!-- EXPANDED HORIZONTAL CONTENT VIEW (Unfolds when hovered) -->
+        <div class="card-expanded-content relative z-10 flex flex-col justify-between flex-grow mt-6 transition-all duration-400 group-[.is-active]:opacity-100 group-[.is-active]:translate-y-0 opacity-100 lg:opacity-0 lg:group-[.is-active]:opacity-100 lg:translate-y-2 lg:group-[.is-active]:translate-y-0">
+          <div>
+            <!-- Subtitle Eyebrow -->
+            <span class="text-[10px] font-bold tracking-[0.2em] text-[#D92323] uppercase block mb-1.5">
+              {item.subtitle}
+            </span>
+
+            <!-- Main Title -->
+            <h3 class="font-display font-black text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-tight leading-[0.95]">
+              {item.title}
+            </h3>
+
+            <!-- Description Body -->
+            <p class="text-xs sm:text-sm text-[#AAAAAA] leading-relaxed mt-3.5 max-w-lg">
+              {item.description}
+            </p>
+
+            <!-- Tags / Keywords Pill Row -->
+            <div class="flex flex-wrap gap-1.5 mt-5">
+              {item.tags.map((tag) => (
+                <span class="px-2.5 py-1 rounded bg-[#161616] border border-[#262626] text-[9px] font-semibold tracking-wider text-[#CCCCCC] uppercase">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Bottom Footer Bar inside card -->
+          <div class="mt-6 pt-4 border-t border-[#1C1C1C] flex items-center justify-between">
+            <span class="text-[10px] font-bold tracking-widest text-[#777777] uppercase">
+              {item.id} / STRATEGIC PILLAR
+            </span>
+
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold tracking-wider text-[#D92323] uppercase opacity-0 group-[.is-active]:opacity-100 transition-opacity duration-300">
+                ACTIVE
+              </span>
+              <div class="w-2.5 h-2.5 rounded-full bg-[#2A2A2A] transition-colors duration-300 group-[.is-active]:bg-[#D92323] group-[.is-active]:shadow-[0_0_8px_#D92323]"></div>
+            </div>
+          </div>
         </div>
 
       </div>
     ))}
   </div>
 </section>
+
+<script>
+  // Interactive Horizontal Accordion Controller
+  const container = document.getElementById('why-accordion-container');
+  const cards = document.querySelectorAll<HTMLElement>('.why-accordion-card');
+
+  function setActiveCard(targetCard: HTMLElement) {
+    cards.forEach((card) => {
+      if (card === targetCard) {
+        card.classList.add(
+          'is-active',
+          'lg:flex-[2.8]',
+          'border-[#D92323]/70',
+          'bg-[#130E0E]',
+          'shadow-[0_10px_35px_rgba(217,35,35,0.18)]'
+        );
+        card.classList.remove('lg:flex-1', 'border-[#222222]', 'bg-[#0F0F0F]');
+      } else {
+        card.classList.remove(
+          'is-active',
+          'lg:flex-[2.8]',
+          'border-[#D92323]/70',
+          'bg-[#130E0E]',
+          'shadow-[0_10px_35px_rgba(217,35,35,0.18)]'
+        );
+        card.classList.add('lg:flex-1', 'border-[#222222]', 'bg-[#0F0F0F]');
+      }
+    });
+  }
+
+  // Attach hover and click events
+  cards.forEach((card) => {
+    // Desktop hover
+    card.addEventListener('mouseenter', () => {
+      setActiveCard(card);
+    });
+
+    // Touch / Mobile tap
+    card.addEventListener('click', () => {
+      setActiveCard(card);
+    });
+  });
+</script>
