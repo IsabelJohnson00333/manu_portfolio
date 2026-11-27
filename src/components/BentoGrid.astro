@@ -1,0 +1,161 @@
+---
+import { educationList, skillTags, workProcess } from '../data/projects';
+---
+
+<section class="w-full py-12 md:py-16" id="bento-section">
+  <!-- 3-Column Bento Grid Container with 1px Dividers -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 border border-[#222222] rounded-xl overflow-hidden bg-[#0D0D0D]">
+    
+    <!-- Left Column: Education & Skills (4 cols on lg) -->
+    <div class="lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#222222]" id="bento-col-1">
+      <div>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-[#F5F5F5] uppercase tracking-wide">
+          EDUCATION &amp; SKILLS
+        </h2>
+
+        <!-- Education Sub-section -->
+        <div class="mt-6">
+          <span class="text-[11px] font-bold tracking-[0.2em] text-[#D92323] uppercase block mb-4">
+            EDUCATION &amp; DIPLOMAS
+          </span>
+
+          <div class="space-y-5">
+            {educationList.map((item) => (
+              <div class="flex items-start justify-between gap-3 pb-3 border-b border-[#1A1A1A] last:border-b-0">
+                <div class="flex flex-col">
+                  <h3 class="text-xs sm:text-sm font-semibold text-[#EEEEEE] leading-snug">
+                    {item.degree}
+                  </h3>
+                  <span class="text-[11px] text-[#777777] mt-0.5">
+                    {item.institution}
+                  </span>
+                </div>
+                <span class="text-[10px] font-bold tracking-wider text-[#D92323] px-2 py-0.5 rounded bg-[#D92323]/10 border border-[#D92323]/20 shrink-0">
+                  {item.period}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Skills Sub-section -->
+        <div class="mt-8">
+          <span class="text-[11px] font-bold tracking-[0.2em] text-[#D92323] uppercase block mb-3">
+            CORE EXPERTISE &amp; TOOLS
+          </span>
+
+          <div class="flex flex-wrap gap-2">
+            {skillTags.map((skill) => (
+              <span class="px-3 py-1.5 rounded bg-[#141414] border border-[#242424] text-[10px] sm:text-[11px] font-medium tracking-wider text-[#AAAAAA] hover:text-[#FFFFFF] hover:border-[#D92323] hover:bg-[#1A1A1A] transition-all duration-200 cursor-default">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Column: Work Process (5 cols on lg) -->
+    <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#222222]" id="bento-col-2">
+      <div>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-[#F5F5F5] uppercase tracking-wide">
+          CAMPAIGN PROCESS
+        </h2>
+
+        <!-- Process Steps connected with vertical line -->
+        <div class="relative mt-7 space-y-6">
+          <!-- Continuous Vertical Connecting Line -->
+          <div class="absolute left-4 top-3 bottom-5 w-[1px] bg-gradient-to-b from-[#D92323] via-[#8B1111]/60 to-[#222222] pointer-events-none"></div>
+
+          {workProcess.map((step) => (
+            <div class="relative flex items-start gap-4 group">
+              <!-- Circular Crimson Outline Icon Badge -->
+              <div class="relative z-10 w-8 h-8 rounded-full bg-[#121212] border border-[#D92323] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#D92323] group-hover:text-white transition-all duration-300">
+                {step.icon === 'search' && (
+                  <svg class="w-3.5 h-3.5 text-[#D92323] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8" stroke-width="2"></circle>
+                    <path d="M21 21l-4.35-4.35" stroke-width="2"></path>
+                  </svg>
+                )}
+                {step.icon === 'lightbulb' && (
+                  <svg class="w-3.5 h-3.5 text-[#D92323] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                  </svg>
+                )}
+                {step.icon === 'pen' && (
+                  <svg class="w-3.5 h-3.5 text-[#D92323] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                  </svg>
+                )}
+                {step.icon === 'code' && (
+                  <svg class="w-3.5 h-3.5 text-[#D92323] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                  </svg>
+                )}
+                {step.icon === 'send' && (
+                  <svg class="w-3.5 h-3.5 text-[#D92323] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                  </svg>
+                )}
+              </div>
+
+              <!-- Content text -->
+              <div class="flex flex-col pt-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold text-[#D92323] tracking-widest">{step.number}</span>
+                  <h3 class="text-xs sm:text-sm font-bold text-[#F5F5F5] uppercase tracking-wider group-hover:text-[#D92323] transition-colors">
+                    {step.title}
+                  </h3>
+                </div>
+                <p class="text-[11px] sm:text-xs text-[#888888] leading-relaxed mt-0.5">
+                  {step.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Solid Crimson Quote Accent Card (3 cols on lg) -->
+    <div
+      class="lg:col-span-3 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden bg-gradient-to-br from-[#8B1111] via-[#730D0D] to-[#450707] text-white"
+      id="bento-col-3"
+    >
+      <!-- Background subtle lighting / vignette -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.15)_0%,_transparent_60%)] pointer-events-none"></div>
+
+      <!-- Top quote mark -->
+      <div class="relative z-10">
+        <svg class="w-10 h-10 text-white/40 mb-4 fill-current" viewBox="0 0 24 24">
+          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-8.983z"/>
+        </svg>
+
+        <!-- Quote Body -->
+        <blockquote class="text-base sm:text-lg lg:text-xl font-medium leading-snug text-white/95 tracking-tight font-sans">
+          "Great marketing isn't just about reaching eyes, it's about connecting stories with real measurable growth."
+        </blockquote>
+
+        <!-- Cursive Signature -->
+        <div class="mt-6 pt-2">
+          <span class="font-script text-3xl sm:text-4xl text-white/90 tracking-wide block -rotate-3 origin-left">
+            Minhaj
+          </span>
+        </div>
+      </div>
+
+      <!-- Bottom Card Action Footer -->
+      <div class="relative z-10 pt-10 sm:pt-14 border-t border-white/20 mt-8">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-white/85 leading-tight">
+            LET'S SCALE YOUR BRAND TOGETHER.
+          </p>
+          <svg class="w-4 h-4 text-white/90 shrink-0 fill-current" viewBox="0 0 24 24">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeaderNav from '../components/HeaderNav.astro';
+import Hero from '../components/Hero.astro';
+import SelectedProjects from '../components/SelectedProjects.astro';
+import VideoEditingShowcase from '../components/VideoEditingShowcase.astro';
+import BentoGrid from '../components/BentoGrid.astro';
+import FooterContact from '../components/FooterContact.astro';
+import VideoModal from '../components/VideoModal.astro';
+import GsapAnimations from '../components/GsapAnimations.astro';
+---
+
+<Layout title="Minhaj K — Social Media Manager & SEO Specialist">
+  <main class="w-full relative">
+    <!-- Top Bar Navigation -->
+    <HeaderNav />
+
+    <!-- Hero Section -->
+    <Hero />
+
+    <!-- Selected Projects Section -->
+    <SelectedProjects />
+
+    <!-- Dedicated Video Editing & Reels Showcase Section -->
+    <VideoEditingShowcase />
+
+    <!-- Education, Skills, Process & Quote Bento Grid -->
+    <BentoGrid />
+
+    <!-- Footer & Contact Section -->
+    <FooterContact />
+
+    <!-- Interactive Video Modal -->
+    <VideoModal />
+
+    <!-- GSAP Smooth ScrollTrigger & Entrance Scripts -->
+    <GsapAnimations />
+  </main>
+</Layout>

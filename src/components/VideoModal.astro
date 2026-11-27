@@ -1,0 +1,265 @@
+---
+---
+<div
+  id="video-modal-backdrop"
+  class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6 md:p-10"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-project-title"
+>
+  <div
+    id="video-modal-container"
+    class="relative w-full max-w-4xl bg-[#121212] border border-[#222222] rounded-2xl overflow-hidden shadow-2xl scale-95 transition-transform duration-300 flex flex-col max-h-[92vh]"
+  >
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[#222222] bg-[#0A0A0A]/70 shrink-0">
+      <div class="flex items-center gap-3">
+        <span id="modal-project-id" class="font-display text-xl text-[#D92323] font-bold">01</span>
+        <div>
+          <h3 id="modal-project-title" class="font-display text-xl md:text-2xl text-[#F5F5F5] uppercase tracking-wide">
+            Project Title
+          </h3>
+          <span id="modal-project-category" class="text-xs text-[#888888] font-medium tracking-wider uppercase block">
+            Category
+          </span>
+        </div>
+      </div>
+
+      <!-- Close button -->
+      <button
+        id="modal-close-btn"
+        aria-label="Close modal"
+        class="w-10 h-10 rounded-full bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#F5F5F5] hover:bg-[#D92323] hover:border-[#D92323] transition-colors duration-200 cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Media Showcase Area (Flexible height for both 16:9, 9:16 vertical reels, and high-res posters) -->
+    <div class="relative w-full bg-black flex items-center justify-center overflow-hidden min-h-[360px] max-h-[65vh] p-2">
+      <!-- Loading indicator -->
+      <div id="modal-video-loader" class="absolute inset-0 flex items-center justify-center bg-black/70 z-10 transition-opacity duration-300 pointer-events-none">
+        <div class="flex flex-col items-center gap-2">
+          <div class="w-10 h-10 border-2 border-[#D92323] border-t-transparent rounded-full animate-spin"></div>
+          <span id="modal-loader-text" class="text-xs text-[#888888] tracking-widest uppercase">Loading Stream</span>
+        </div>
+      </div>
+
+      <!-- Active Video Element -->
+      <video
+        id="modal-active-video"
+        class="w-auto h-full max-h-[62vh] max-w-full object-contain rounded-lg shadow-2xl"
+        controls
+        autoplay
+        playsinline
+        preload="auto"
+      >
+        Your browser does not support the video tag.
+      </video>
+
+      <!-- Active Image Lightbox Element -->
+      <img
+        id="modal-active-image"
+        class="hidden w-auto h-full max-h-[62vh] max-w-full object-contain rounded-lg shadow-2xl"
+        alt="Design Artwork"
+      />
+    </div>
+
+    <!-- Modal Footer / Details -->
+    <div class="p-5 sm:p-6 bg-[#0E0E0E] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-[#222222] shrink-0">
+      <div class="max-w-2xl">
+        <p id="modal-project-description" class="text-xs sm:text-sm text-[#AAAAAA] leading-relaxed">
+          Project description details.
+        </p>
+        <div id="modal-project-tags" class="flex flex-wrap gap-2 mt-3">
+          <!-- Dynamic tags inserted via JS -->
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          id="modal-live-link"
+          href="mailto:minhajkmanu9@gmail.com"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D92323] text-white text-xs font-semibold tracking-wider uppercase hover:bg-[#E62E2E] transition-colors duration-200"
+        >
+          <span>Get in Touch</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { projects } from '../data/projects';
+
+  const modal = document.getElementById('video-modal-backdrop') as HTMLElement | null;
+  const container = document.getElementById('video-modal-container') as HTMLElement | null;
+  const closeBtn = document.getElementById('modal-close-btn');
+  const video = document.getElementById('modal-active-video') as HTMLVideoElement | null;
+  const image = document.getElementById('modal-active-image') as HTMLImageElement | null;
+  const loader = document.getElementById('modal-video-loader');
+  const titleEl = document.getElementById('modal-project-title');
+  const idEl = document.getElementById('modal-project-id');
+  const catEl = document.getElementById('modal-project-category');
+  const descEl = document.getElementById('modal-project-description');
+  const tagsEl = document.getElementById('modal-project-tags');
+  const liveLink = document.getElementById('modal-live-link') as HTMLAnchorElement | null;
+
+  function openModal(projectId: string) {
+    const project = projects.find((p) => p.id === projectId);
+    if (!project || !modal || !container || !video || !image) return;
+
+    if (idEl) idEl.textContent = project.id;
+    if (titleEl) titleEl.textContent = project.title;
+    if (catEl) catEl.textContent = project.category;
+    if (descEl) descEl.textContent = project.description;
+    if (liveLink) liveLink.href = project.liveUrl || 'mailto:minhajkmanu9@gmail.com';
+
+    if (tagsEl) {
+      tagsEl.innerHTML = project.tags
+        .map(
+          (t) =>
+            `<span class="px-2.5 py-1 rounded bg-[#1A1A1A] border border-[#2A2A2A] text-[10px] text-[#888888] uppercase tracking-wider">${t}</span>`
+        )
+        .join('');
+    }
+
+    if (project.videoCdn) {
+      image.classList.add('hidden');
+      video.classList.remove('hidden');
+      if (loader) loader.style.opacity = '1';
+      video.src = project.videoCdn;
+      video.load();
+      video.play().catch(() => {});
+      video.onloadeddata = () => {
+        if (loader) loader.style.opacity = '0';
+      };
+    } else {
+      video.pause();
+      video.classList.add('hidden');
+      image.classList.remove('hidden');
+      image.src = project.poster;
+      if (loader) loader.style.opacity = '0';
+    }
+
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100', 'pointer-events-auto');
+    container.classList.remove('scale-95');
+    container.classList.add('scale-100');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openDirectModal(title: string, category: string, description: string, videoUrl: string) {
+    if (!modal || !container || !video || !image) return;
+
+    image.classList.add('hidden');
+    video.classList.remove('hidden');
+
+    if (idEl) idEl.textContent = 'REEL';
+    if (titleEl) titleEl.textContent = title;
+    if (catEl) catEl.textContent = category;
+    if (descEl) descEl.textContent = description;
+    if (liveLink) liveLink.href = 'mailto:minhajkmanu9@gmail.com';
+
+    if (tagsEl) {
+      tagsEl.innerHTML = `
+        <span class="px-2.5 py-1 rounded bg-[#1A1A1A] border border-[#2A2A2A] text-[10px] text-[#888888] uppercase tracking-wider">CAPCUT</span>
+        <span class="px-2.5 py-1 rounded bg-[#1A1A1A] border border-[#2A2A2A] text-[10px] text-[#888888] uppercase tracking-wider">VERTICAL REEL</span>
+        <span class="px-2.5 py-1 rounded bg-[#1A1A1A] border border-[#2A2A2A] text-[10px] text-[#888888] uppercase tracking-wider">AUDIO SYNC</span>
+      `;
+    }
+
+    if (loader) loader.style.opacity = '1';
+
+    video.src = videoUrl;
+    video.load();
+    video.play().catch(() => {});
+
+    video.onloadeddata = () => {
+      if (loader) loader.style.opacity = '0';
+    };
+
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100', 'pointer-events-auto');
+    container.classList.remove('scale-95');
+    container.classList.add('scale-100');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openImageLightbox(imageSrc: string, title: string, category: string, description: string) {
+    if (!modal || !container || !video || !image) return;
+
+    video.pause();
+    video.classList.add('hidden');
+    image.classList.remove('hidden');
+    image.src = imageSrc;
+
+    if (idEl) idEl.textContent = 'DESIGN';
+    if (titleEl) titleEl.textContent = title;
+    if (catEl) catEl.textContent = category;
+    if (descEl) descEl.textContent = description;
+    if (liveLink) liveLink.href = 'mailto:minhajkmanu9@gmail.com';
+
+    if (tagsEl) {
+      tagsEl.innerHTML = `
+        <span class="px-2.5 py-1 rounded bg-[#1A1A1A] border border-[#2A2A2A] text-[10px] text-[#888888] uppercase tracking-wider">CANVA</span>
+        <span class="px-2.5 py-1 rounded bg-[#1A1A1A] border border-[#2A2A2A] text-[10px] text-[#888888] uppercase tracking-wider">POSTER DESIGN</span>
+        <span class="px-2.5 py-1 rounded bg-[#1A1A1A] border border-[#2A2A2A] text-[10px] text-[#888888] uppercase tracking-wider">HIGH RESOLUTION</span>
+      `;
+    }
+
+    if (loader) loader.style.opacity = '0';
+
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100', 'pointer-events-auto');
+    container.classList.remove('scale-95');
+    container.classList.add('scale-100');
+    document.body.style.overflow = 'hidden';
+  }
+
+  // Attach global listeners
+  window.addEventListener('open-project-modal', ((e: CustomEvent) => {
+    openModal(e.detail.id);
+  }) as EventListener);
+
+  window.addEventListener('open-direct-video-modal', ((e: CustomEvent) => {
+    openDirectModal(e.detail.title, e.detail.category, e.detail.description, e.detail.videoUrl);
+  }) as EventListener);
+
+  window.addEventListener('open-image-lightbox', ((e: CustomEvent) => {
+    openImageLightbox(e.detail.image, e.detail.title, e.detail.category, e.detail.description);
+  }) as EventListener);
+
+  function closeModal() {
+    if (!modal || !container || !video || !image) return;
+    video.pause();
+    video.currentTime = 0;
+    video.removeAttribute('src');
+    image.removeAttribute('src');
+
+    modal.classList.remove('opacity-100', 'pointer-events-auto');
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    container.classList.remove('scale-100');
+    container.classList.add('scale-95');
+    document.body.style.overflow = '';
+  }
+
+  closeBtn?.addEventListener('click', closeModal);
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('opacity-100')) {
+      closeModal();
+    }
+  });
+</script>

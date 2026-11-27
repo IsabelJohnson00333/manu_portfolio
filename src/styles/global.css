@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", "Anton", sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", "Inter", sans-serif;
+
+  --color-dark-bg: #0A0A0A;
+  --color-card-bg: #121212;
+  --color-subtle-border: #222222;
+  --color-crimson: #8B1111;
+  --color-crimson-bright: #D92323;
+  --color-crimson-glow: rgba(217, 35, 35, 0.25);
+  --color-offwhite: #F5F5F5;
+  --color-muted-gray: #888888;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #0A0A0A;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #F5F5F5;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography helper classes */
+.font-display {
+  font-family: 'Bebas Neue', 'Anton', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.font-script {
+  font-family: 'Caveat', 'Dancing Script', cursive;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D92323;
+}
+
+/* Selection style */
+::selection {
+  background: #D92323;
+  color: #FFFFFF;
+}
+
+/* Subtle glow effects */
+.crimson-glow {
+  text-shadow: 0 0 35px rgba(217, 35, 35, 0.45);
+}
+
+.crimson-box-glow {
+  box-shadow: 0 0 40px rgba(139, 17, 17, 0.35);
+}
+
+/* Smooth noise overlay for editorial texture */
+.editorial-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}

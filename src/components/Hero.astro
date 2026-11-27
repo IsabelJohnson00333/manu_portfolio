@@ -1,0 +1,158 @@
+---
+import { Image } from 'astro:assets';
+import heroCutout from '../assets/hero-cutout.png';
+---
+
+<section class="relative w-full pt-4 sm:pt-6 md:pt-8 pb-16 md:pb-24" id="hero-section">
+  <!-- Giant Background Crimson Typography (z-10) - Kept in exact position -->
+  <div id="hero-bg-wrapper" class="absolute inset-x-0 -top-5 sm:-top-7 md:-top-10 z-10 flex justify-center pointer-events-none select-none opacity-90">
+    <h1
+      id="hero-bg-text"
+      class="font-display font-black text-[19vw] sm:text-[18.5vw] md:text-[17.5vw] lg:text-[17vw] leading-none tracking-tight uppercase text-transparent bg-clip-text bg-gradient-to-b from-[#E62E2E] via-[#8B1111] to-[#3A0505] drop-shadow-[0_10px_25px_rgba(217,35,35,0.25)] pt-2"
+    >
+      PORTFOLIO
+    </h1>
+  </div>
+
+  <!-- Ambient Glow behind Subject & Letters -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[400px] sm:w-[560px] h-[400px] bg-[radial-gradient(circle,_rgba(217,35,35,0.32)_0%,_rgba(139,17,17,0.16)_45%,_transparent_75%)] blur-[75px] pointer-events-none z-10"></div>
+
+  <!-- Main Hero Content Container (Relative Grid) -->
+  <div class="relative w-full min-h-[660px] sm:min-h-[720px] md:min-h-[800px] lg:min-h-[850px] flex flex-col justify-between">
+    
+    <!-- Central Subject Cutout (z-20) - Hair top aligned precisely with TF yellow mark, anchored to bottom-0 -->
+    <div class="absolute inset-x-0 bottom-0 z-20 flex justify-center items-end pointer-events-none">
+      <div id="hero-portrait-wrapper" class="relative w-auto flex items-end justify-center">
+        <!-- Cutout Image: scaled to h-[620px] sm:h-[680px] md:h-[750px] lg:h-[780px] object-cover object-top -->
+        <Image
+          src={heroCutout}
+          alt="Minhaj K — Social Media Manager & SEO Specialist"
+          format="webp"
+          quality={95}
+          loading="eager"
+          fetchpriority="high"
+          class="h-[620px] sm:h-[680px] md:h-[750px] lg:h-[790px] w-auto max-w-none object-cover object-top filter contrast-[1.08] brightness-[0.98] drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)]"
+        />
+
+        <!-- Smooth dark bottom fade/vignette at the bottom edge -->
+        <div class="absolute inset-x-0 bottom-0 h-36 sm:h-44 md:h-52 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/90 to-transparent pointer-events-none"></div>
+      </div>
+    </div>
+
+    <!-- Foreground Content Layer (z-30) -->
+    <div class="relative z-30 w-full h-full flex flex-col justify-between pt-16 sm:pt-20 md:pt-24">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end w-full">
+        
+        <!-- Left Column: Greeting, Stacked Display Name, Subtitle, Bio, Badge -->
+        <div class="md:col-span-5 lg:col-span-4 flex flex-col items-start z-30" id="hero-left-col">
+          <!-- Script Greeting -->
+          <span class="font-script text-3xl sm:text-4xl text-[#F5F5F5] tracking-wide -rotate-2 origin-left inline-block mb-1 text-shadow-sm">
+            Hello, I'm
+          </span>
+
+          <!-- Bold Stacked Display Name -->
+          <h2 class="font-display font-black text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.84] tracking-tight uppercase text-[#F5F5F5] drop-shadow-[0_8px_16px_rgba(0,0,0,0.9)]">
+            <span class="block text-white">MINHAJ</span>
+            <span class="block text-[#EEEEEE]">K</span>
+          </h2>
+
+          <!-- Crimson Subtitle -->
+          <div class="mt-4 flex flex-col">
+            <span class="text-xs sm:text-sm font-bold tracking-[0.22em] text-[#D92323] uppercase">
+              SOCIAL MEDIA MANAGER &amp;
+            </span>
+            <span class="text-xs sm:text-sm font-bold tracking-[0.22em] text-[#D92323] uppercase">
+              DIGITAL STRATEGIST
+            </span>
+          </div>
+
+          <!-- Bio Paragraph -->
+          <p class="mt-3 text-xs sm:text-[13px] text-[#999999] leading-relaxed max-w-[290px] font-normal">
+            Results-driven Social Media &amp; SEO Specialist with 2+ years of experience in performance marketing, content strategy, CapCut video production, and Meta Ads. Scaling engagement and driving organic visibility.
+          </p>
+
+          <!-- Globe Badge -->
+          <div class="mt-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#222222] bg-[#121212]/90 backdrop-blur-md text-[11px] font-medium tracking-widest text-[#B5B5B5] uppercase hover:border-[#D92323]/60 transition-colors duration-300 shadow-lg">
+            <svg class="w-3.5 h-3.5 text-[#888888]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" stroke-width="1.6"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke-width="1.6"></path>
+            </svg>
+            <span>AJMAN, UAE • AVAILABLE WORLDWIDE</span>
+          </div>
+        </div>
+
+        <!-- Center Column (Spans 4 columns on large screens to give space for subject cutout) -->
+        <div class="hidden md:block md:col-span-2 lg:col-span-4 h-1 pointer-events-none"></div>
+
+        <!-- Right Column: Floating Badge & ENLARGED Prominent Metrics -->
+        <div class="md:col-span-5 lg:col-span-4 flex flex-col md:items-end justify-between gap-10 md:gap-14 z-30" id="hero-right-col">
+          
+          <!-- Floating Badge -->
+          <div class="md:self-end flex items-start gap-2.5 max-w-[250px] p-3 rounded-xl border border-[#262626] bg-[#121212]/85 backdrop-blur-md shadow-2xl">
+            <svg class="w-4 h-4 text-[#D92323] shrink-0 mt-0.5 fill-current" viewBox="0 0 24 24">
+              <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+            </svg>
+            <p class="text-xs text-[#DDDDDD] leading-snug font-normal">
+              Turning ideas into powerful digital experiences &amp; audience growth.
+            </p>
+          </div>
+
+          <!-- Prominent & Enlarged Crimson Stats -->
+          <div class="flex flex-col gap-6 sm:gap-8 md:gap-9 w-full md:w-auto">
+            
+            <!-- Stat 1: 2+ YEARS EXPERIENCE -->
+            <div class="flex items-center gap-3.5 sm:gap-4 md:justify-end group cursor-default">
+              <span class="font-display font-black text-6xl sm:text-7xl lg:text-8xl text-[#E62E2E] leading-none tracking-tight drop-shadow-[0_4px_22px_rgba(230,46,46,0.4)] group-hover:scale-105 transition-transform duration-300">
+                2+
+              </span>
+              <div class="flex flex-col text-left justify-center">
+                <span class="text-xs sm:text-sm md:text-[15px] font-extrabold tracking-[0.2em] text-[#FFFFFF] uppercase leading-tight">
+                  YEARS
+                </span>
+                <span class="text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.2em] text-[#A8A8A8] uppercase leading-tight mt-0.5">
+                  EXPERIENCE
+                </span>
+              </div>
+            </div>
+
+            <!-- Stat 2: +50% ORGANIC TRAFFIC GROWTH -->
+            <div class="flex items-center gap-3.5 sm:gap-4 md:justify-end group cursor-default">
+              <span class="font-display font-black text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-[#E62E2E] leading-none tracking-tight drop-shadow-[0_4px_22px_rgba(230,46,46,0.4)] group-hover:scale-105 transition-transform duration-300">
+                +50%
+              </span>
+              <div class="flex flex-col text-left justify-center">
+                <span class="text-xs sm:text-sm md:text-[15px] font-extrabold tracking-[0.2em] text-[#FFFFFF] uppercase leading-tight">
+                  ORGANIC
+                </span>
+                <span class="text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.2em] text-[#A8A8A8] uppercase leading-tight mt-0.5">
+                  TRAFFIC GROWTH
+                </span>
+              </div>
+            </div>
+
+            <!-- Stat 3: +30% SOCIAL ENGAGEMENT SURGE -->
+            <div class="flex items-center gap-3.5 sm:gap-4 md:justify-end group cursor-default">
+              <span class="font-display font-black text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-[#E62E2E] leading-none tracking-tight drop-shadow-[0_4px_22px_rgba(230,46,46,0.4)] group-hover:scale-105 transition-transform duration-300">
+                +30%
+              </span>
+              <div class="flex flex-col text-left justify-center">
+                <span class="text-xs sm:text-sm md:text-[15px] font-extrabold tracking-[0.2em] text-[#FFFFFF] uppercase leading-tight">
+                  SOCIAL
+                </span>
+                <span class="text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.2em] text-[#A8A8A8] uppercase leading-tight mt-0.5">
+                  ENGAGEMENT SURGE
+                </span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

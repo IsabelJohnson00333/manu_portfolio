@@ -1,0 +1,207 @@
+export interface Project {
+  id: string;
+  title: string;
+  category: string;
+  year: string;
+  client: string;
+  description: string;
+  tags: string[];
+  poster: string;
+  videoCdn?: string;
+  liveUrl?: string;
+  metric?: string;
+  filterGroup?: 'all' | 'posters' | 'social' | 'video';
+}
+
+export interface VideoShowcaseItem {
+  id: string;
+  title: string;
+  category: string;
+  duration: string;
+  videoUrl: string;
+  posterUrl: string;
+  tags: string[];
+  description: string;
+}
+
+export const videoShowcase: VideoShowcaseItem[] = [
+  {
+    id: 'V01',
+    title: 'COMMERCIAL AD EDIT',
+    category: 'BRAND PROMOTION',
+    duration: '0:24',
+    videoUrl: '/projects/reel-ads-edit-02.mp4',
+    posterUrl: '/projects/poster-ads-video-edit-02.webp',
+    tags: ['CAPCUT', 'COLOR GRADING', 'AUDIO SYNC'],
+    description: 'High-energy commercial advertisement edit with fast-paced cuts, sound design sync, and promotional call-to-action overlays.'
+  },
+  {
+    id: 'V02',
+    title: 'PRODUCT SHOOT & REEL',
+    category: 'COMMERCIAL SHOOT',
+    duration: '0:23',
+    videoUrl: '/projects/reel-ads-shoot-01.mp4',
+    posterUrl: '/projects/poster-ads-video-shoot-1.webp',
+    tags: ['CINEMATOGRAPHY', 'PRODUCT AD', 'MOTION'],
+    description: 'Dynamic product shoot and short-form reel designed for high retention and social media conversion.'
+  },
+  {
+    id: 'V03',
+    title: 'CINEMATIC SHORT-FORM',
+    category: 'VIRAL REEL',
+    duration: '0:26',
+    videoUrl: '/projects/reel-cinematic-5371.mp4',
+    posterUrl: '/projects/poster-copy-of-img_5371.webp',
+    tags: ['CINEMATIC', 'TRANSITIONS', 'PACING'],
+    description: 'Atmospheric cinematic video edit featuring smooth speed ramps, sound effects, and color grading for visual impact.'
+  },
+  {
+    id: 'V04',
+    title: 'BRAND STORY: PRINCE JOSEPH',
+    category: 'INTERVIEW & PROFILE',
+    duration: '1:21',
+    videoUrl: '/projects/reel-prince-joseph.mp4',
+    posterUrl: '/projects/poster-copy-of-prince-joseph-video.webp',
+    tags: ['SUBTITLES', 'AUDIO CLEANUP', 'STORYTELLING'],
+    description: 'Longer-form social reel profile and interview edit featuring dynamic animated subtitles, clean audio balance, and narrative flow.'
+  },
+  {
+    id: 'V05',
+    title: 'DYNAMIC MOTION SHOWCASE',
+    category: 'CREATIVE EDIT',
+    duration: '0:32',
+    videoUrl: '/projects/reel-showcase-01.mp4',
+    posterUrl: '/projects/poster-video-1.webp',
+    tags: ['KINETIC TEXT', 'BEAT MATCHING', 'HOOKS'],
+    description: 'Engaging video edit utilizing viral hook frameworks, beat-matched transitions, and bold visual pacing.'
+  }
+];
+
+export const projects: Project[] = [
+  {
+    id: '01',
+    title: 'F9 INFOTECH & CYBER SUMMIT',
+    category: 'BRAND IDENTITY & EVENT DESIGN',
+    year: '2026',
+    client: 'F9 Infotech / Nutanix',
+    description: 'Official visual branding, summit banner graphics, and promotional identity designed for Kerala Cyber Suraksha Summit 2026 in partnership with F9 Infotech and Nutanix.',
+    tags: ['BRANDING', 'EVENT DESIGN', 'CANVA', 'CORPORATE'],
+    poster: '/projects/f9-nutanix.webp',
+    liveUrl: 'https://www.linkedin.com/in/minhaj-k-27ab08360/',
+    metric: 'Official Summit Design',
+    filterGroup: 'posters'
+  },
+  {
+    id: '02',
+    title: 'CAMPAIGN POSTER 01',
+    category: 'EDITORIAL POSTER DESIGN',
+    year: '2025',
+    client: 'Creative Campaign Series',
+    description: 'Striking typography-driven promotional poster blending high-contrast composition, editorial layout, and targeted brand messaging for digital feeds.',
+    tags: ['POSTER DESIGN', 'TYPOGRAPHY', 'EDITORIAL', 'CANVA'],
+    poster: '/projects/work-1.webp',
+    liveUrl: 'https://www.linkedin.com/in/minhaj-k-27ab08360/',
+    metric: 'High-Impact Typography',
+    filterGroup: 'posters'
+  },
+  {
+    id: '03',
+    title: 'CAMPAIGN POSTER 02',
+    category: 'CREATIVE SOCIAL DESIGN',
+    year: '2025',
+    client: 'Brand Marketing Creative',
+    description: 'Modern visual campaign creative tailored for social media feeds and promotional ads with balanced hierarchy and strong visual engagement.',
+    tags: ['SOCIAL MEDIA POSTER', 'VISUAL HIERARCHY', 'MARKETING ART', 'CREATIVE'],
+    poster: '/projects/work-2.webp',
+    liveUrl: 'https://www.linkedin.com/in/minhaj-k-27ab08360/',
+    metric: 'Engagement Driven',
+    filterGroup: 'posters'
+  },
+  {
+    id: '04',
+    title: 'COMMERCIAL CREATIVE ART',
+    category: 'MARKETING COLLATERAL',
+    year: '2025',
+    client: 'Digital Marketing Portfolio',
+    description: 'Vibrant promotional graphic asset crafted for multi-channel digital campaigns, social stories, and marketing collateral.',
+    tags: ['GRAPHIC DESIGN', 'MARKETING CREATIVE', 'DIGITAL ART', 'AD ASSET'],
+    poster: '/projects/pf-img-1.webp',
+    liveUrl: 'https://www.linkedin.com/in/minhaj-k-27ab08360/',
+    metric: 'Bespoke Visual Asset',
+    filterGroup: 'posters'
+  }
+];
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+  icon: 'search' | 'lightbulb' | 'pen' | 'code' | 'send';
+}
+
+export const workProcess: ProcessStep[] = [
+  {
+    number: '01',
+    title: 'AUDIT & RESEARCH',
+    description: 'Auditing competitors, discovering high-value search intent, and mapping ideal audience personas.',
+    icon: 'search'
+  },
+  {
+    number: '02',
+    title: 'CONTENT STRATEGY',
+    description: 'Developing high-conversion editorial calendars, viral video angles, and campaign funnels.',
+    icon: 'lightbulb'
+  },
+  {
+    number: '03',
+    title: 'CREATIVE PRODUCTION',
+    description: 'Crafting scroll-stopping visuals, CapCut video edits, Reels, and engaging copy.',
+    icon: 'pen'
+  },
+  {
+    number: '04',
+    title: 'LAUNCH & DISTRIBUTE',
+    description: 'Deploying Meta ads, scheduling multi-platform drops, and optimizing technical on-page SEO.',
+    icon: 'code'
+  },
+  {
+    number: '05',
+    title: 'ANALYZE & SCALE',
+    description: 'Tracking reach, impressions, and conversions in Google Analytics for continuous growth.',
+    icon: 'send'
+  }
+];
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+}
+
+export const educationList: EducationItem[] = [
+  {
+    degree: 'Bachelor of Business Administration (BBA)',
+    institution: 'A.C. Kunhimon Haji Memorial ICA College, Thrissur',
+    period: '2021 – 2024'
+  },
+  {
+    degree: 'Advanced Diploma in Digital Marketing & Communication',
+    institution: 'DigitalX Marketers Academy',
+    period: '2024'
+  }
+];
+
+export const skillTags: string[] = [
+  'SOCIAL MEDIA MARKETING',
+  'META ADS MANAGER',
+  'SEO & KEYWORD RESEARCH',
+  'CAPCUT VIDEO EDITING',
+  'CANVA DESIGN',
+  'GOOGLE ANALYTICS',
+  'SEARCH CONSOLE',
+  'CONTENT STRATEGY',
+  'INSTAGRAM REELS',
+  'YOUTUBE SHORTS',
+  'LOCAL SEO & GMB',
+  'AUDIENCE GROWTH'
+];

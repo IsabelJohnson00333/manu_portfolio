@@ -1,0 +1,148 @@
+---
+---
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Initialize animations when DOM is ready
+  document.addEventListener('DOMContentLoaded', () => {
+    initHeroAnimations();
+    initScrollTriggerAnimations();
+    initBackToTop();
+  });
+
+  function initHeroAnimations() {
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+    // Background typography scale & fade
+    const bgText = document.getElementById('hero-bg-text');
+    if (bgText) {
+      tl.fromTo(
+        bgText,
+        { opacity: 0, scale: 1.08, y: -20 },
+        { opacity: 0.9, scale: 1, y: 0, duration: 1.2 }
+      );
+    }
+
+    // Hero portrait reveal from bottom
+    const portrait = document.getElementById('hero-portrait-wrapper');
+    if (portrait) {
+      tl.fromTo(
+        portrait,
+        { opacity: 0, y: 50 },
+        { opacity: 1, y: 0, duration: 1.1 },
+        '-=0.8'
+      );
+    }
+
+    // Left Column items stagger
+    const leftCol = document.getElementById('hero-left-col');
+    if (leftCol && leftCol.children.length > 0) {
+      tl.fromTo(
+        Array.from(leftCol.children),
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 },
+        '-=0.7'
+      );
+    }
+
+    // Right Column items stagger
+    const rightCol = document.getElementById('hero-right-col');
+    if (rightCol && rightCol.children.length > 0) {
+      tl.fromTo(
+        Array.from(rightCol.children),
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.8, stagger: 0.12 },
+        '-=0.6'
+      );
+    }
+  }
+
+  function initScrollTriggerAnimations() {
+    // 1. Project cards reveal
+    const projectCards = document.querySelectorAll('.project-card');
+    if (projectCards.length > 0) {
+      gsap.fromTo(
+        projectCards,
+        { opacity: 0, y: 45 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.16,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#projects-grid',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+    }
+
+    // 2. Bento grid columns reveal
+    const bentoCols = ['#bento-col-1', '#bento-col-2', '#bento-col-3'];
+    const validBentoCols = bentoCols
+      .map((id) => document.querySelector(id))
+      .filter(Boolean);
+
+    if (validBentoCols.length > 0) {
+      gsap.fromTo(
+        validBentoCols,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          stagger: 0.18,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#bento-section',
+            start: 'top 80%',
+            once: true
+          }
+        }
+      );
+    }
+
+    // 3. Footer columns reveal
+    const footerCols = ['#footer-col-1', '#footer-col-2', '#footer-col-3'];
+    const validFooterCols = footerCols
+      .map((id) => document.querySelector(id))
+      .filter(Boolean);
+
+    if (validFooterCols.length > 0) {
+      gsap.fromTo(
+        validFooterCols,
+        { opacity: 0, y: 35 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#contact-section',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+    }
+  }
+
+  function initBackToTop() {
+    const btn = document.getElementById('back-to-top');
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    }
+  }
+</script>
