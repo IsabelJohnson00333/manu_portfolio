@@ -205,3 +205,37 @@ export const skillTags: string[] = [
   'LOCAL SEO & GMB',
   'AUDIENCE GROWTH'
 ];
+
+export interface WhyWorkItem {
+  id: string;
+  icon: 'arrow-up-right' | 'asterisk' | 'target' | 'arrows-horizontal';
+  title: string;
+  description: string;
+}
+
+export const whyChooseMe: WhyWorkItem[] = [
+  {
+    id: '01',
+    icon: 'arrow-up-right',
+    title: 'Performance Focused',
+    description: 'I focus on the numbers that matter — CTR, CPL, qualified leads and conversions — with campaigns built around real business goals.'
+  },
+  {
+    id: '02',
+    icon: 'asterisk',
+    title: 'Creative + Strategy',
+    description: 'I combine campaign strategy, strong creatives and clear messaging to turn attention into meaningful customer action.'
+  },
+  {
+    id: '03',
+    icon: 'target',
+    title: 'Industry Experience',
+    description: 'Hands-on experience across digital marketing, automotive & spare parts (Sparemate UAE), tech summits (F9 Infotech / Nutanix), and brand campaigns.'
+  },
+  {
+    id: '04',
+    icon: 'arrows-horizontal',
+    title: 'End-to-End Execution',
+    description: 'From Meta Ads and short-form video reels to SEO, Canva creative design and campaign analytics, I manage the complete digital marketing lifecycle.'
+  }
+];

@@ -1,0 +1,88 @@
+---
+import { whyChooseMe } from '../data/projects';
+---
+
+<section class="w-full py-14 md:py-20 border-t border-[#222222]" id="why-choose-me-section">
+  <!-- Section Header -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-[#222222]/80 gap-4">
+    <div>
+      <div class="flex items-center gap-2 mb-1.5">
+        <span class="text-[11px] font-bold tracking-[0.25em] text-[#D92323] uppercase">
+          WHY CHOOSE ME
+        </span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D92323]"></span>
+      </div>
+      <h2 class="font-display font-black text-3xl sm:text-4xl md:text-5xl tracking-wide text-[#F5F5F5] uppercase leading-none">
+        WHY WORK WITH ME
+      </h2>
+    </div>
+
+    <p class="text-xs sm:text-sm text-[#888888] leading-relaxed max-w-md sm:text-right">
+      A proven digital marketing framework combining strategic organic visibility, high-impact creatives, and data-backed conversion optimization.
+    </p>
+  </div>
+
+  <!-- 4-Card Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8" id="why-choose-me-grid">
+    {whyChooseMe.map((item) => (
+      <div class="why-card group flex flex-col justify-between p-7 sm:p-8 rounded-2xl bg-[#0F0F0F] border border-[#222222] hover:border-[#D92323]/60 hover:-translate-y-1.5 transition-all duration-300 shadow-xl relative overflow-hidden">
+        
+        <!-- Subtle Ambient Crimson Glow on Hover -->
+        <div class="absolute -top-10 -right-10 w-28 h-28 bg-[#D92323]/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+        <div>
+          <!-- Top: Icon & Index -->
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-xl bg-[#141414] border border-[#242424] group-hover:border-[#D92323]/40 group-hover:bg-[#D92323]/10 flex items-center justify-center transition-all duration-300">
+              {item.icon === 'arrow-up-right' && (
+                <svg class="w-6 h-6 text-[#D92323] group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H9M17 7V15" />
+                </svg>
+              )}
+              {item.icon === 'asterisk' && (
+                <svg class="w-6 h-6 text-[#D92323] group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 3v18M3 12h18M5.636 5.636l12.728 12.728M5.636 18.364L18.364 5.636" />
+                </svg>
+              )}
+              {item.icon === 'target' && (
+                <svg class="w-6 h-6 text-[#D92323] group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" stroke-width="2.2" />
+                  <circle cx="12" cy="12" r="4" stroke-width="2.2" />
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                </svg>
+              )}
+              {item.icon === 'arrows-horizontal' && (
+                <svg class="w-6 h-6 text-[#D92323] group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18" />
+                </svg>
+              )}
+            </div>
+
+            <span class="text-[10px] font-bold text-[#444444] group-hover:text-[#D92323] transition-colors tracking-widest font-mono">
+              {item.id}
+            </span>
+          </div>
+
+          <!-- Title & Description -->
+          <div class="mt-7">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-[#F5F5F5] group-hover:text-white transition-colors duration-200 tracking-wide uppercase leading-tight">
+              {item.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-[#888888] group-hover:text-[#AAAAAA] leading-relaxed mt-3.5 transition-colors duration-200">
+              {item.description}
+            </p>
+          </div>
+        </div>
+
+        <!-- Subtle bottom accent line -->
+        <div class="mt-8 pt-4 border-t border-[#1A1A1A] flex items-center justify-between">
+          <span class="text-[9px] font-semibold tracking-widest text-[#555555] uppercase group-hover:text-[#888888] transition-colors">
+            CORE VALUE
+          </span>
+          <div class="w-2 h-2 rounded-full bg-[#222222] group-hover:bg-[#D92323] transition-colors duration-300"></div>
+        </div>
+
+      </div>
+    ))}
+  </div>
+</section>

@@ -107,7 +107,28 @@
       );
     }
 
-    // 3. Footer columns reveal
+    // 3. Why Work With Me cards reveal
+    const whyCards = document.querySelectorAll('.why-card');
+    if (whyCards.length > 0) {
+      gsap.fromTo(
+        whyCards,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.14,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#why-choose-me-grid',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+    }
+
+    // 4. Footer columns reveal
     const footerCols = ['#footer-col-1', '#footer-col-2', '#footer-col-3'];
     const validFooterCols = footerCols
       .map((id) => document.querySelector(id))
