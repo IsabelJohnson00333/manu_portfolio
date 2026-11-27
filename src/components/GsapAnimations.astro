@@ -61,8 +61,29 @@
   }
 
   function initScrollTriggerAnimations() {
-    // 1. Project cards reveal
-    const projectCards = document.querySelectorAll('.project-card');
+    // 1. Why Work With Me cards reveal (right after Hero)
+    const whyCards = document.querySelectorAll('.why-card');
+    if (whyCards.length > 0) {
+      gsap.fromTo(
+        whyCards,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.14,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#why-choose-me-grid',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+    }
+
+    // 2. Project cards reveal
+    const projectCards = document.querySelectorAll('.poster-card, .project-card');
     if (projectCards.length > 0) {
       gsap.fromTo(
         projectCards,
@@ -82,7 +103,7 @@
       );
     }
 
-    // 2. Bento grid columns reveal
+    // 3. Bento grid columns reveal
     const bentoCols = ['#bento-col-1', '#bento-col-2', '#bento-col-3'];
     const validBentoCols = bentoCols
       .map((id) => document.querySelector(id))
@@ -101,27 +122,6 @@
           scrollTrigger: {
             trigger: '#bento-section',
             start: 'top 80%',
-            once: true
-          }
-        }
-      );
-    }
-
-    // 3. Why Work With Me cards reveal
-    const whyCards = document.querySelectorAll('.why-card');
-    if (whyCards.length > 0) {
-      gsap.fromTo(
-        whyCards,
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.85,
-          stagger: 0.14,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '#why-choose-me-grid',
-            start: 'top 85%',
             once: true
           }
         }
