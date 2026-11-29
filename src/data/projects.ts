@@ -298,7 +298,7 @@ export const seoProjects: SeoProject[] = [
     ],
     proofs: [
       {
-        id: 'proof-gsc',
+        id: 'proof-gsc-f9',
         type: 'gsc',
         title: 'Google Search Console',
         label: 'ORGANIC PERFORMANCE (28 DAYS)',
@@ -307,7 +307,7 @@ export const seoProjects: SeoProject[] = [
         description: 'Verified Google Search Console report showing continuous growth in web text search clicks (822 total clicks), 15,000 impressions, and a 5.5% click-through rate over 28 days for F9 Infotech.'
       },
       {
-        id: 'proof-linkedin',
+        id: 'proof-linkedin-f9',
         type: 'linkedin',
         title: 'LinkedIn B2B Company Page',
         label: 'SOCIAL AUTHORITY & B2B EXPANSION',
@@ -316,13 +316,75 @@ export const seoProjects: SeoProject[] = [
         description: 'F9 Infotech official LinkedIn verified presence with over 13,700+ followers, showcasing cyber summit partnerships (Kerala Cyber Suraksha, TMA) and enterprise cloud thought leadership.'
       },
       {
-        id: 'proof-instagram',
+        id: 'proof-instagram-f9',
         type: 'instagram',
         title: 'Instagram Brand Engine',
         label: 'COMMUNITY ENGAGEMENT & REELS',
         metric: '548+ Posts · Event Coverage & AI Series',
         image: '/projects/f9seo/instagram-proof.webp',
         description: 'F9 Infotech official Instagram channel (@f9_infotech) showcasing tech summit coverage (Kochi Dialogue, Kerala Cyber Suraksha), AI discussions, and corporate culture.'
+      }
+    ]
+  },
+  {
+    id: 'SEO-02',
+    client: 'UNITED FURNITURE',
+    tagline: 'HIGH-VOLUME RETAIL & E-COMMERCE SEO SCALE',
+    location: 'United Arab Emirates',
+    industry: 'Furniture Retail & E-Commerce',
+    description: 'Large-scale retail search engine optimization and commercial query indexing for United Furniture across the UAE. Drove extraordinary organic visibility on Google, capturing over 302,000 impressions, 5,410 search clicks, and an average ranking position of 9.7 (Page 1 Google results) across competitive commercial queries.',
+    highlights: [
+      '302,000+ TOTAL SEARCH IMPRESSIONS',
+      '5,410 SEARCH CLICKS IN 28 DAYS',
+      'TOP-10 GOOGLE PAGE 1 AVERAGE POSITION (9.7)',
+      'RETAIL COMMERCIAL QUERY CAPTURE'
+    ],
+    metrics: [
+      { value: '5.41K', label: 'CLICKS (28 DAYS)' },
+      { value: '302K', label: 'IMPRESSIONS' },
+      { value: '9.7', label: 'PAGE 1 AVG POSITION' },
+      { value: '1.8%', label: 'AVERAGE CTR' }
+    ],
+    proofs: [
+      {
+        id: 'proof-gsc-united',
+        type: 'gsc',
+        title: 'Google Search Console Performance',
+        label: 'ORGANIC RETAIL GROWTH (28 DAYS)',
+        metric: '5,410 Clicks · 302K Impressions · Position 9.7',
+        image: '/projects/united-furniture-seo.webp',
+        description: 'Official Google Search Console report for United Furniture demonstrating 5,410 web search clicks and 302,000 impressions over 28 days, maintaining a Page-1 top ranking position of 9.7.'
+      }
+    ]
+  },
+  {
+    id: 'SEO-03',
+    client: 'ECO PLANET',
+    tagline: 'SUSTAINABLE SERVICES & COMMERCIAL TRAFFIC GROWTH',
+    location: 'UAE / GCC',
+    industry: 'Sustainable Solutions & Commercial Services',
+    description: 'Targeted on-page SEO, content structure, and local search visibility overhaul for Eco Planet. Generated 19,700 search impressions and 656 organic clicks over a 3-month timeline, establishing a strong average search position of 13.3 for sustainable services.',
+    highlights: [
+      '19,700 TOTAL SEARCH IMPRESSIONS',
+      'CONSISTENT 3-MONTH UPWARD TRAFFIC CURVE',
+      'LOCAL GCC SEARCH INTENT TARGETING',
+      'ON-PAGE CONTENT & METADATA ARCHITECTURE'
+    ],
+    metrics: [
+      { value: '656', label: 'CLICKS (3 MONTHS)' },
+      { value: '19.7K', label: 'IMPRESSIONS' },
+      { value: '3.3%', label: 'AVERAGE CTR' },
+      { value: '13.3', label: 'AVG POSITION' }
+    ],
+    proofs: [
+      {
+        id: 'proof-gsc-ecoplanet',
+        type: 'gsc',
+        title: 'Google Search Console Performance',
+        label: 'ORGANIC EXPANSION (3 MONTHS)',
+        metric: '656 Clicks · 19.7K Impressions · 3.3% CTR',
+        image: '/projects/ecoplanet-seo.webp',
+        description: 'Verified 3-month Google Search Console report for Eco Planet showing consistent organic traffic progression with 656 clicks, 19.7K impressions, and a 3.3% CTR.'
       }
     ]
   }

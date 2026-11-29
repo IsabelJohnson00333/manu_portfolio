@@ -24,24 +24,29 @@ import { seoProjects } from '../data/projects';
 
   <!-- SEO Projects Showcase -->
   <div class="pt-8 space-y-12" id="seo-projects-list">
-    {seoProjects.map((project) => (
+    {seoProjects.map((project, pIndex) => (
       <article class="seo-project-card relative rounded-2xl bg-[#0D0D0D] border border-[#222222] p-6 sm:p-8 md:p-10 overflow-hidden shadow-2xl hover:border-[#D92323]/40 transition-all duration-300">
         
         <!-- Ambient Top Right Glow -->
         <div class="absolute -top-20 -right-20 w-72 h-72 bg-[#D92323]/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <!-- Top Header: Logo, Client Title, Industry & Live Link -->
+        <!-- Top Header: Logo/Monogram, Client Title, Industry & Optional Live Link -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#1C1C1C]">
           <div class="flex items-center gap-4 sm:gap-5">
-            <!-- White pill container for official client logo -->
-            <div class="h-14 sm:h-16 px-4 py-2 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-lg border border-white/20">
-              <img
-                src={project.logo}
-                alt={`${project.client} Logo`}
-                class="h-9 sm:h-11 w-auto object-contain"
-                loading="lazy"
-              />
-            </div>
+            {project.logo ? (
+              <div class="h-14 sm:h-16 px-4 py-2 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-lg border border-white/20">
+                <img
+                  src={project.logo}
+                  alt={`${project.client} Logo`}
+                  class="h-9 sm:h-11 w-auto object-contain"
+                  loading="lazy"
+                />
+              </div>
+            ) : (
+              <div class="w-13 h-13 sm:w-16 sm:h-16 rounded-xl bg-[#141414] border border-[#D92323]/40 flex items-center justify-center shrink-0 shadow-lg text-[#F5F5F5] font-display font-black text-xl sm:text-2xl">
+                {project.client.split(' ').map((w) => w[0]).join('')}
+              </div>
+            )}
 
             <div>
               <div class="flex items-center gap-2">
@@ -58,18 +63,24 @@ import { seoProjects } from '../data/projects';
             </div>
           </div>
 
-          <!-- Direct Link to Client Website -->
-          <a
-            href={project.websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#262626] bg-[#141414] hover:bg-[#D92323] hover:border-[#D92323] text-xs font-semibold tracking-wider text-[#CCCCCC] hover:text-white transition-all duration-300 self-start md:self-center shadow-md"
-          >
-            <span>VISIT F9INFOTECH.COM</span>
-            <span class="text-xs text-[#D92323] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200">
-              ↗
+          <!-- Direct Link or Case Index -->
+          {project.websiteUrl ? (
+            <a
+              href={project.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#262626] bg-[#141414] hover:bg-[#D92323] hover:border-[#D92323] text-xs font-semibold tracking-wider text-[#CCCCCC] hover:text-white transition-all duration-300 self-start md:self-center shadow-md"
+            >
+              <span>VISIT WEBSITE</span>
+              <span class="text-xs text-[#D92323] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200">
+                ↗
+              </span>
+            </a>
+          ) : (
+            <span class="text-xs font-mono font-bold tracking-widest text-[#666666] uppercase self-start md:self-center">
+              CASE STUDY / 0{pIndex + 1}
             </span>
-          </a>
+          )}
         </div>
 
         <!-- Project Overview & 4-Column Metric Highlights -->
@@ -109,83 +120,143 @@ import { seoProjects } from '../data/projects';
           </div>
         </div>
 
-        <!-- Proof Gallery: The 3 Screenshots (GSC, LinkedIn, Instagram) -->
-        <div class="pt-8">
-          <div class="flex items-center justify-between mb-5">
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] font-bold tracking-[0.2em] text-[#D92323] uppercase">
-                VERIFIED PERFORMANCE PROOF &amp; ANALYTICS
+        <!-- Proof Display -->
+        {project.proofs.length > 1 ? (
+          <div class="pt-8">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold tracking-[0.2em] text-[#D92323] uppercase">
+                  VERIFIED PERFORMANCE PROOF &amp; ANALYTICS
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D92323]"></span>
+              </div>
+              <span class="text-[10px] text-[#666666] tracking-widest uppercase hidden sm:block">
+                CLICK ANY SCREENSHOT TO EXPAND FULLSCREEN
               </span>
-              <span class="w-1.5 h-1.5 rounded-full bg-[#D92323]"></span>
             </div>
-            <span class="text-[10px] text-[#666666] tracking-widest uppercase hidden sm:block">
-              CLICK ANY SCREENSHOT TO EXPAND FULLSCREEN
-            </span>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {project.proofs.map((proof) => (
+                <div
+                  class="proof-card group cursor-pointer flex flex-col rounded-xl bg-[#111111] border border-[#222222] overflow-hidden hover:border-[#D92323]/70 hover:-translate-y-1 transition-all duration-300 shadow-xl"
+                  data-image={proof.image}
+                  data-title={`${project.client} — ${proof.title}`}
+                  data-category={proof.label}
+                  data-description={proof.description}
+                >
+                  <div class="relative aspect-[16/10] w-full bg-[#161616] overflow-hidden border-b border-[#202020]">
+                    <img
+                      src={proof.image}
+                      alt={proof.title}
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top filter brightness-[0.95] group-hover:brightness-105 group-hover:scale-105 transition-all duration-500"
+                    />
+
+                    <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-black/85 backdrop-blur-md border border-white/10 text-[9px] font-bold tracking-wider text-[#E62E2E] uppercase shadow-md">
+                      {proof.type === 'gsc' && 'SEARCH CONSOLE'}
+                      {proof.type === 'linkedin' && 'LINKEDIN PROOF'}
+                      {proof.type === 'instagram' && 'INSTAGRAM PROOF'}
+                    </div>
+
+                    <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/90 backdrop-blur-md border border-white/15 text-[9px] font-semibold tracking-wider text-white uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1 shadow-xl">
+                      <svg class="w-2.5 h-2.5 text-[#D92323]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                      </svg>
+                      <span>Inspect Proof</span>
+                    </div>
+
+                    <div class="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/40 to-transparent pointer-events-none"></div>
+                  </div>
+
+                  <div class="p-4 flex flex-col justify-between flex-grow">
+                    <div>
+                      <span class="text-[9px] font-bold tracking-widest text-[#D92323] uppercase block">
+                        {proof.label}
+                      </span>
+                      <h4 class="font-display font-bold text-base text-[#F5F5F5] group-hover:text-white transition-colors duration-200 uppercase tracking-wide mt-1 leading-tight">
+                        {proof.title}
+                      </h4>
+                      <p class="text-[11px] font-medium text-[#AAAAAA] mt-1.5 leading-snug">
+                        {proof.metric}
+                      </p>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-[#1C1C1C] flex items-center justify-between text-[10px] text-[#777777]">
+                      <span class="uppercase tracking-wider">Verified Asset</span>
+                      <span class="text-xs font-bold text-[#888888] group-hover:text-[#D92323] group-hover:translate-x-1 transition-all">
+                        →
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
+        ) : (
+          <div class="pt-8">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold tracking-[0.2em] text-[#D92323] uppercase">
+                  VERIFIED GOOGLE SEARCH CONSOLE ANALYTICS GRAPH
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D92323]"></span>
+              </div>
+              <span class="text-[10px] text-[#666666] tracking-widest uppercase hidden sm:block">
+                CLICK GRAPH TO EXPAND FULLSCREEN
+              </span>
+            </div>
 
-          <!-- 3-Column Proof Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {project.proofs.map((proof) => (
-              <div
-                class="proof-card group cursor-pointer flex flex-col rounded-xl bg-[#111111] border border-[#222222] overflow-hidden hover:border-[#D92323]/70 hover:-translate-y-1 transition-all duration-300 shadow-xl"
-                data-image={proof.image}
-                data-title={`${project.client} — ${proof.title}`}
-                data-category={proof.label}
-                data-description={proof.description}
-              >
-                <!-- Image Wrapper with Zoom Hover -->
-                <div class="relative aspect-[16/10] w-full bg-[#161616] overflow-hidden border-b border-[#202020]">
-                  <img
-                    src={proof.image}
-                    alt={proof.title}
-                    loading="lazy"
-                    class="w-full h-full object-cover object-top filter brightness-[0.95] group-hover:brightness-105 group-hover:scale-105 transition-all duration-500"
-                  />
+            <div
+              class="proof-card group cursor-pointer rounded-xl bg-[#111111] border border-[#222222] overflow-hidden hover:border-[#D92323]/70 transition-all duration-300 shadow-2xl relative"
+              data-image={project.proofs[0].image}
+              data-title={`${project.client} — ${project.proofs[0].title}`}
+              data-category={project.proofs[0].label}
+              data-description={project.proofs[0].description}
+            >
+              <div class="relative aspect-[21/9] sm:aspect-[2.4/1] w-full bg-[#141414] overflow-hidden border-b border-[#202020]">
+                <img
+                  src={project.proofs[0].image}
+                  alt={`${project.client} Google Search Console Graph`}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-top filter brightness-[0.96] group-hover:brightness-105 group-hover:scale-[1.01] transition-all duration-500"
+                />
 
-                  <!-- Type Badge Overlay -->
-                  <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-black/85 backdrop-blur-md border border-white/10 text-[9px] font-bold tracking-wider text-[#E62E2E] uppercase shadow-md">
-                    {proof.type === 'gsc' && 'SEARCH CONSOLE'}
-                    {proof.type === 'linkedin' && 'LINKEDIN PROOF'}
-                    {proof.type === 'instagram' && 'INSTAGRAM PROOF'}
-                  </div>
-
-                  <!-- Hover Click View Pill -->
-                  <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/90 backdrop-blur-md border border-white/15 text-[9px] font-semibold tracking-wider text-white uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1 shadow-xl">
-                    <svg class="w-2.5 h-2.5 text-[#D92323]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                    </svg>
-                    <span>Inspect Proof</span>
-                  </div>
-
-                  <div class="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/40 to-transparent pointer-events-none"></div>
+                <div class="absolute top-3 left-3 px-3 py-1 rounded bg-black/85 backdrop-blur-md border border-white/10 text-[10px] font-bold tracking-wider text-[#E62E2E] uppercase shadow-lg">
+                  GOOGLE SEARCH CONSOLE VERIFIED
                 </div>
 
-                <!-- Info Row below Thumbnail -->
-                <div class="p-4 flex flex-col justify-between flex-grow">
-                  <div>
-                    <span class="text-[9px] font-bold tracking-widest text-[#D92323] uppercase block">
-                      {proof.label}
-                    </span>
-                    <h4 class="font-display font-bold text-base text-[#F5F5F5] group-hover:text-white transition-colors duration-200 uppercase tracking-wide mt-1 leading-tight">
-                      {proof.title}
-                    </h4>
-                    <p class="text-[11px] font-medium text-[#AAAAAA] mt-1.5 leading-snug">
-                      {proof.metric}
-                    </p>
-                  </div>
-
-                  <div class="mt-4 pt-3 border-t border-[#1C1C1C] flex items-center justify-between text-[10px] text-[#777777]">
-                    <span class="uppercase tracking-wider">Verified Asset</span>
-                    <span class="text-xs font-bold text-[#888888] group-hover:text-[#D92323] group-hover:translate-x-1 transition-all">
-                      →
-                    </span>
-                  </div>
+                <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/90 backdrop-blur-md border border-white/15 text-[10px] font-semibold tracking-wider text-white uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1.5 shadow-xl">
+                  <svg class="w-3 h-3 text-[#D92323]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                  <span>Inspect Full Graph</span>
                 </div>
               </div>
-            ))}
+
+              <div class="p-4 sm:p-5 bg-[#0F0F0F] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold text-[#D92323] tracking-widest uppercase block">
+                    {project.proofs[0].label}
+                  </span>
+                  <p class="text-xs sm:text-sm text-[#CCCCCC] font-medium mt-0.5">
+                    {project.proofs[0].metric}
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                  <span class="text-[11px] font-bold text-[#888888] group-hover:text-[#D92323] transition-colors uppercase tracking-wider">
+                    Click to Enlarge Graph
+                  </span>
+                  <span class="text-xs font-bold text-[#D92323] group-hover:translate-x-1 transition-transform">
+                    →
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        )}
 
       </article>
     ))}
