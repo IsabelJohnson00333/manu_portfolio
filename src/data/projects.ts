@@ -264,8 +264,8 @@ export interface SeoProject {
   id: string;
   client: string;
   tagline: string;
-  logo: string;
-  websiteUrl: string;
+  logo?: string;
+  websiteUrl?: string;
   location: string;
   industry: string;
   description: string;
