@@ -82,7 +82,28 @@
       );
     }
 
-    // 2. Project cards reveal
+    // 2. SEO Projects & Proof Cards reveal
+    const seoCards = document.querySelectorAll('.seo-project-card');
+    if (seoCards.length > 0) {
+      gsap.fromTo(
+        seoCards,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.15,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#seo-showcase-section',
+            start: 'top 85%',
+            once: true
+          }
+        }
+      );
+    }
+
+    // 3. Project cards reveal
     const projectCards = document.querySelectorAll('.poster-card, .project-card');
     if (projectCards.length > 0) {
       gsap.fromTo(

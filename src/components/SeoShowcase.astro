@@ -1,0 +1,219 @@
+---
+import { seoProjects } from '../data/projects';
+---
+
+<section class="w-full py-14 md:py-20 border-t border-[#222222]" id="seo-showcase-section">
+  <!-- Section Header -->
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-[#222222]/80 gap-4">
+    <div>
+      <div class="flex items-center gap-2 mb-1.5">
+        <span class="text-[11px] font-bold tracking-[0.25em] text-[#D92323] uppercase">
+          SEO &amp; SEARCH ENGINE OPTIMIZATION
+        </span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D92323]"></span>
+      </div>
+      <h2 class="font-display font-black text-3xl sm:text-4xl md:text-5xl tracking-wide text-[#F5F5F5] uppercase leading-none">
+        SEO &amp; DIGITAL GROWTH WORKS
+      </h2>
+    </div>
+
+    <p class="text-xs sm:text-sm text-[#888888] leading-relaxed max-w-md sm:text-right">
+      Proven organic traffic scaling, Google Search Console keyword growth, and corporate brand distribution backed by real analytics.
+    </p>
+  </div>
+
+  <!-- SEO Projects Showcase -->
+  <div class="pt-8 space-y-12" id="seo-projects-list">
+    {seoProjects.map((project) => (
+      <article class="seo-project-card relative rounded-2xl bg-[#0D0D0D] border border-[#222222] p-6 sm:p-8 md:p-10 overflow-hidden shadow-2xl hover:border-[#D92323]/40 transition-all duration-300">
+        
+        <!-- Ambient Top Right Glow -->
+        <div class="absolute -top-20 -right-20 w-72 h-72 bg-[#D92323]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Top Header: Logo, Client Title, Industry & Live Link -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#1C1C1C]">
+          <div class="flex items-center gap-4 sm:gap-5">
+            <!-- White pill container for official client logo -->
+            <div class="h-14 sm:h-16 px-4 py-2 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-lg border border-white/20">
+              <img
+                src={project.logo}
+                alt={`${project.client} Logo`}
+                class="h-9 sm:h-11 w-auto object-contain"
+                loading="lazy"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-black text-2xl sm:text-3xl text-white uppercase tracking-tight">
+                  {project.client}
+                </h3>
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold tracking-wider bg-[#D92323]/15 text-[#E62E2E] border border-[#D92323]/30 uppercase">
+                  VERIFIED SEO WORK
+                </span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#888888] tracking-wider uppercase mt-1">
+                {project.industry} · <span class="text-[#CCCCCC]">{project.location}</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Direct Link to Client Website -->
+          <a
+            href={project.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#262626] bg-[#141414] hover:bg-[#D92323] hover:border-[#D92323] text-xs font-semibold tracking-wider text-[#CCCCCC] hover:text-white transition-all duration-300 self-start md:self-center shadow-md"
+          >
+            <span>VISIT F9INFOTECH.COM</span>
+            <span class="text-xs text-[#D92323] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200">
+              ↗
+            </span>
+          </a>
+        </div>
+
+        <!-- Project Overview & 4-Column Metric Highlights -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-8 border-b border-[#1C1C1C] items-center">
+          
+          <!-- Left: Small Description & Strategic Highlights -->
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <span class="text-[10px] font-bold tracking-[0.2em] text-[#D92323] uppercase block mb-2">
+              PROJECT OVERVIEW &amp; STRATEGY
+            </span>
+            <p class="text-xs sm:text-sm text-[#B0B0B0] leading-relaxed">
+              {project.description}
+            </p>
+
+            <!-- Highlights / Deliverables Pills -->
+            <div class="flex flex-wrap gap-2 mt-5">
+              {project.highlights.map((highlight) => (
+                <span class="px-3 py-1 rounded bg-[#141414] border border-[#242424] text-[10px] font-medium tracking-wider text-[#AAAAAA] uppercase">
+                  {highlight}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Right: 4-Column Stat Cards -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+            {project.metrics.map((metric) => (
+              <div class="p-4 rounded-xl bg-[#121212] border border-[#222222] hover:border-[#D92323]/50 transition-colors">
+                <span class="font-display font-black text-2xl sm:text-3xl text-[#F5F5F5] block tracking-tight">
+                  <span class="text-[#D92323]">+</span>{metric.value}
+                </span>
+                <span class="text-[10px] font-bold tracking-wider text-[#777777] uppercase block mt-1">
+                  {metric.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Proof Gallery: The 3 Screenshots (GSC, LinkedIn, Instagram) -->
+        <div class="pt-8">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold tracking-[0.2em] text-[#D92323] uppercase">
+                VERIFIED PERFORMANCE PROOF &amp; ANALYTICS
+              </span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D92323]"></span>
+            </div>
+            <span class="text-[10px] text-[#666666] tracking-widest uppercase hidden sm:block">
+              CLICK ANY SCREENSHOT TO EXPAND FULLSCREEN
+            </span>
+          </div>
+
+          <!-- 3-Column Proof Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {project.proofs.map((proof) => (
+              <div
+                class="proof-card group cursor-pointer flex flex-col rounded-xl bg-[#111111] border border-[#222222] overflow-hidden hover:border-[#D92323]/70 hover:-translate-y-1 transition-all duration-300 shadow-xl"
+                data-image={proof.image}
+                data-title={`${project.client} — ${proof.title}`}
+                data-category={proof.label}
+                data-description={proof.description}
+              >
+                <!-- Image Wrapper with Zoom Hover -->
+                <div class="relative aspect-[16/10] w-full bg-[#161616] overflow-hidden border-b border-[#202020]">
+                  <img
+                    src={proof.image}
+                    alt={proof.title}
+                    loading="lazy"
+                    class="w-full h-full object-cover object-top filter brightness-[0.95] group-hover:brightness-105 group-hover:scale-105 transition-all duration-500"
+                  />
+
+                  <!-- Type Badge Overlay -->
+                  <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-black/85 backdrop-blur-md border border-white/10 text-[9px] font-bold tracking-wider text-[#E62E2E] uppercase shadow-md">
+                    {proof.type === 'gsc' && 'SEARCH CONSOLE'}
+                    {proof.type === 'linkedin' && 'LINKEDIN PROOF'}
+                    {proof.type === 'instagram' && 'INSTAGRAM PROOF'}
+                  </div>
+
+                  <!-- Hover Click View Pill -->
+                  <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/90 backdrop-blur-md border border-white/15 text-[9px] font-semibold tracking-wider text-white uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1 shadow-xl">
+                    <svg class="w-2.5 h-2.5 text-[#D92323]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span>Inspect Proof</span>
+                  </div>
+
+                  <div class="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/40 to-transparent pointer-events-none"></div>
+                </div>
+
+                <!-- Info Row below Thumbnail -->
+                <div class="p-4 flex flex-col justify-between flex-grow">
+                  <div>
+                    <span class="text-[9px] font-bold tracking-widest text-[#D92323] uppercase block">
+                      {proof.label}
+                    </span>
+                    <h4 class="font-display font-bold text-base text-[#F5F5F5] group-hover:text-white transition-colors duration-200 uppercase tracking-wide mt-1 leading-tight">
+                      {proof.title}
+                    </h4>
+                    <p class="text-[11px] font-medium text-[#AAAAAA] mt-1.5 leading-snug">
+                      {proof.metric}
+                    </p>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-[#1C1C1C] flex items-center justify-between text-[10px] text-[#777777]">
+                    <span class="uppercase tracking-wider">Verified Asset</span>
+                    <span class="text-xs font-bold text-[#888888] group-hover:text-[#D92323] group-hover:translate-x-1 transition-all">
+                      →
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  // Proof Lightbox Controller
+  const proofCards = document.querySelectorAll<HTMLElement>('.proof-card');
+
+  proofCards.forEach((card) => {
+    const image = card.getAttribute('data-image');
+    const title = card.getAttribute('data-title');
+    const category = card.getAttribute('data-category');
+    const description = card.getAttribute('data-description');
+
+    card.addEventListener('click', () => {
+      if (!image) return;
+      window.dispatchEvent(
+        new CustomEvent('open-image-lightbox', {
+          detail: {
+            image,
+            title: title || 'SEO Performance Proof',
+            category: category || 'Verified Analytics',
+            description: description || 'Verified digital growth proof from Minhaj K.'
+          }
+        })
+      );
+    });
+  });
+</script>

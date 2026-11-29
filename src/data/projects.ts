@@ -249,3 +249,81 @@ export const whyChooseMe: WhyWorkItem[] = [
     tags: ['META ADS MANAGER', 'CAPCUT REELS', 'ORGANIC SEO & GMB']
   }
 ];
+
+export interface ProofItem {
+  id: string;
+  type: 'gsc' | 'linkedin' | 'instagram' | 'analytics';
+  title: string;
+  label: string;
+  metric: string;
+  image: string;
+  description: string;
+}
+
+export interface SeoProject {
+  id: string;
+  client: string;
+  tagline: string;
+  logo: string;
+  websiteUrl: string;
+  location: string;
+  industry: string;
+  description: string;
+  highlights: string[];
+  metrics: { value: string; label: string }[];
+  proofs: ProofItem[];
+}
+
+export const seoProjects: SeoProject[] = [
+  {
+    id: 'SEO-01',
+    client: 'F9 INFOTECH',
+    tagline: 'ENTERPRISE CLOUD & CYBERSECURITY SEO',
+    logo: '/projects/f9seo/f9-logo.webp',
+    websiteUrl: 'https://f9infotech.com/',
+    location: 'Oud Metha, Dubai, UAE',
+    industry: 'Enterprise Cloud & Cybersecurity Consulting',
+    description: 'End-to-end SEO strategy, technical on-page optimization, and cross-channel digital elevation for F9 Infotech — a premier UAE cloud solutions and cybersecurity firm. Scaled organic search performance to 15,000 impressions and 822 clicks within 28 days on Google Search Console, while managing B2B corporate authority across LinkedIn (14K+ followers) and Instagram.',
+    highlights: [
+      'GOOGLE SEARCH CONSOLE OPTIMIZATION',
+      'TECHNICAL ON-PAGE & KEYWORD RANKING',
+      'B2B LINKEDIN THOUGHT LEADERSHIP (14K+ FOLLOWERS)',
+      'CROSS-PLATFORM EVENT & CAMPAIGN DISTRIBUTION'
+    ],
+    metrics: [
+      { value: '822', label: 'CLICKS (28 DAYS)' },
+      { value: '15K', label: 'IMPRESSIONS' },
+      { value: '5.5%', label: 'AVERAGE CTR' },
+      { value: '17.7', label: 'AVG POSITION' }
+    ],
+    proofs: [
+      {
+        id: 'proof-gsc',
+        type: 'gsc',
+        title: 'Google Search Console',
+        label: 'ORGANIC PERFORMANCE (28 DAYS)',
+        metric: '822 Clicks · 15K Impressions · 5.5% CTR',
+        image: '/projects/f9seo/gsc-proof.webp',
+        description: 'Verified Google Search Console report showing continuous growth in web text search clicks (822 total clicks), 15,000 impressions, and a 5.5% click-through rate over 28 days for F9 Infotech.'
+      },
+      {
+        id: 'proof-linkedin',
+        type: 'linkedin',
+        title: 'LinkedIn B2B Company Page',
+        label: 'SOCIAL AUTHORITY & B2B EXPANSION',
+        metric: '14,000+ Followers · Verified Organization',
+        image: '/projects/f9seo/linkedin-proof.webp',
+        description: 'F9 Infotech official LinkedIn verified presence with over 13,700+ followers, showcasing cyber summit partnerships (Kerala Cyber Suraksha, TMA) and enterprise cloud thought leadership.'
+      },
+      {
+        id: 'proof-instagram',
+        type: 'instagram',
+        title: 'Instagram Brand Engine',
+        label: 'COMMUNITY ENGAGEMENT & REELS',
+        metric: '548+ Posts · Event Coverage & AI Series',
+        image: '/projects/f9seo/instagram-proof.webp',
+        description: 'F9 Infotech official Instagram channel (@f9_infotech) showcasing tech summit coverage (Kochi Dialogue, Kerala Cyber Suraksha), AI discussions, and corporate culture.'
+      }
+    ]
+  }
+];
