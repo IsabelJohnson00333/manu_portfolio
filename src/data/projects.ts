@@ -298,15 +298,6 @@ export const seoProjects: SeoProject[] = [
     ],
     proofs: [
       {
-        id: 'proof-gsc-f9',
-        type: 'gsc',
-        title: 'Google Search Console',
-        label: 'ORGANIC PERFORMANCE (28 DAYS)',
-        metric: '822 Clicks · 15K Impressions · 5.5% CTR',
-        image: '/projects/f9seo/gsc-proof.webp',
-        description: 'Verified Google Search Console report showing continuous growth in web text search clicks (822 total clicks), 15,000 impressions, and a 5.5% click-through rate over 28 days for F9 Infotech.'
-      },
-      {
         id: 'proof-linkedin-f9',
         type: 'linkedin',
         title: 'LinkedIn B2B Company Page',
@@ -345,17 +336,7 @@ export const seoProjects: SeoProject[] = [
       { value: '9.7', label: 'PAGE 1 AVG POSITION' },
       { value: '1.8%', label: 'AVERAGE CTR' }
     ],
-    proofs: [
-      {
-        id: 'proof-gsc-united',
-        type: 'gsc',
-        title: 'Google Search Console Performance',
-        label: 'ORGANIC RETAIL GROWTH (28 DAYS)',
-        metric: '5,410 Clicks · 302K Impressions · Position 9.7',
-        image: '/projects/united-furniture-seo.webp',
-        description: 'Official Google Search Console report for United Furniture demonstrating 5,410 web search clicks and 302,000 impressions over 28 days, maintaining a Page-1 top ranking position of 9.7.'
-      }
-    ]
+    proofs: []
   },
   {
     id: 'SEO-03',
@@ -376,16 +357,6 @@ export const seoProjects: SeoProject[] = [
       { value: '3.3%', label: 'AVERAGE CTR' },
       { value: '13.3', label: 'AVG POSITION' }
     ],
-    proofs: [
-      {
-        id: 'proof-gsc-ecoplanet',
-        type: 'gsc',
-        title: 'Google Search Console Performance',
-        label: 'ORGANIC EXPANSION (3 MONTHS)',
-        metric: '656 Clicks · 19.7K Impressions · 3.3% CTR',
-        image: '/projects/ecoplanet-seo.webp',
-        description: 'Verified 3-month Google Search Console report for Eco Planet showing consistent organic traffic progression with 656 clicks, 19.7K impressions, and a 3.3% CTR.'
-      }
-    ]
+    proofs: []
   }
 ];
