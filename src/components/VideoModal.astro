@@ -2,7 +2,7 @@
 ---
 <div
   id="video-modal-backdrop"
-  class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6 md:p-10"
+  class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-3 sm:p-6 md:p-10"
   role="dialog"
   aria-modal="true"
   aria-labelledby="modal-project-title"
@@ -12,14 +12,14 @@
     class="relative w-full max-w-4xl bg-[#121212] border border-[#222222] rounded-2xl overflow-hidden shadow-2xl scale-95 transition-transform duration-300 flex flex-col max-h-[92vh]"
   >
     <!-- Modal Header -->
-    <div class="flex items-center justify-between px-6 py-4 border-b border-[#222222] bg-[#0A0A0A]/70 shrink-0">
-      <div class="flex items-center gap-3">
-        <span id="modal-project-id" class="font-display text-xl text-[#D92323] font-bold">01</span>
-        <div>
-          <h3 id="modal-project-title" class="font-display text-xl md:text-2xl text-[#F5F5F5] uppercase tracking-wide">
+    <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b border-[#222222] bg-[#0A0A0A]/70 shrink-0">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <span id="modal-project-id" class="font-display text-lg sm:text-xl text-[#D92323] font-bold shrink-0">01</span>
+        <div class="min-w-0">
+          <h3 id="modal-project-title" class="font-display text-lg sm:text-xl md:text-2xl text-[#F5F5F5] uppercase tracking-wide truncate">
             Project Title
           </h3>
-          <span id="modal-project-category" class="text-xs text-[#888888] font-medium tracking-wider uppercase block">
+          <span id="modal-project-category" class="text-[10px] sm:text-xs text-[#888888] font-medium tracking-wider uppercase block truncate">
             Category
           </span>
         </div>
@@ -29,16 +29,16 @@
       <button
         id="modal-close-btn"
         aria-label="Close modal"
-        class="w-10 h-10 rounded-full bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#F5F5F5] hover:bg-[#D92323] hover:border-[#D92323] transition-colors duration-200 cursor-pointer"
+        class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1A1A1A] border border-[#333333] flex items-center justify-center text-[#F5F5F5] hover:bg-[#D92323] hover:border-[#D92323] transition-colors duration-200 cursor-pointer shrink-0"
       >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
         </svg>
       </button>
     </div>
 
     <!-- Media Showcase Area (Flexible height for both 16:9, 9:16 vertical reels, and high-res posters) -->
-    <div class="relative w-full bg-black flex items-center justify-center overflow-hidden min-h-[360px] max-h-[65vh] p-2">
+    <div class="relative w-full bg-black flex items-center justify-center overflow-hidden min-h-[220px] sm:min-h-[360px] max-h-[60vh] sm:max-h-[65vh] p-2">
       <!-- Loading indicator -->
       <div id="modal-video-loader" class="absolute inset-0 flex items-center justify-center bg-black/70 z-10 transition-opacity duration-300 pointer-events-none">
         <div class="flex flex-col items-center gap-2">

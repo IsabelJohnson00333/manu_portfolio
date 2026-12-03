@@ -20,7 +20,7 @@ import { videoShowcase } from '../data/projects';
       </p>
     </div>
 
-    <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#222222] bg-[#121212] text-xs font-semibold tracking-wider text-[#CCCCCC] uppercase shrink-0">
+    <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#222222] bg-[#121212] text-xs font-semibold tracking-wider text-[#CCCCCC] uppercase shrink-0 self-start sm:self-auto">
       <svg class="w-3.5 h-3.5 text-[#D92323] fill-current" viewBox="0 0 24 24">
         <polygon points="5 3 19 12 5 21 5 3"/>
       </svg>
@@ -29,7 +29,7 @@ import { videoShowcase } from '../data/projects';
   </div>
 
   <!-- 5-Column Vertical Reels Grid (9:16 Aspect Ratio) -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 pt-10" id="video-reels-grid">
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5 pt-8 sm:pt-10" id="video-reels-grid">
     {videoShowcase.map((reel) => (
       <article
         class="video-reel-card group cursor-pointer flex flex-col bg-[#0F0F0F] rounded-2xl border border-[#222222] overflow-hidden hover:border-[#D92323]/60 transition-all duration-300 shadow-2xl relative"
@@ -69,10 +69,10 @@ import { videoShowcase } from '../data/projects';
             </span>
           </div>
 
-          <!-- Center Play Indicator on Hover -->
-          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none">
-            <div class="w-12 h-12 rounded-full bg-[#D92323]/90 text-white flex items-center justify-center shadow-xl backdrop-blur-sm transform group-hover:scale-110 transition-transform duration-300">
-              <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+          <!-- Center Play Indicator (Visible on touch/mobile, hover reveal on desktop) -->
+          <div class="absolute inset-0 flex items-center justify-center opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#D92323]/90 text-white flex items-center justify-center shadow-xl backdrop-blur-sm transform group-hover:scale-110 transition-transform duration-300">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current ml-0.5" viewBox="0 0 24 24">
                 <polygon points="5 3 19 12 5 21 5 3"/>
               </svg>
             </div>

@@ -23,33 +23,33 @@ import { seoProjects } from '../data/projects';
   </div>
 
   <!-- SEO Projects Showcase -->
-  <div class="pt-8 space-y-12" id="seo-projects-list">
+  <div class="pt-8 space-y-8 sm:space-y-12" id="seo-projects-list">
     {seoProjects.map((project, pIndex) => (
-      <article class="seo-project-card relative rounded-2xl bg-[#0D0D0D] border border-[#222222] p-6 sm:p-8 md:p-10 overflow-hidden shadow-2xl hover:border-[#D92323]/40 transition-all duration-300">
+      <article class="seo-project-card relative rounded-2xl bg-[#0D0D0D] border border-[#222222] p-5 sm:p-8 md:p-10 overflow-hidden shadow-2xl hover:border-[#D92323]/40 transition-all duration-300">
         
         <!-- Ambient Top Right Glow -->
         <div class="absolute -top-20 -right-20 w-72 h-72 bg-[#D92323]/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <!-- Top Header: Logo (if available), Client Title, Industry & Optional Live Link -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-[#1C1C1C]">
-          <div class="flex items-center gap-4 sm:gap-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 pb-6 border-b border-[#1C1C1C]">
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-3.5 sm:gap-5">
             {project.logo && (
-              <div class="h-14 sm:h-16 px-4 py-2 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-lg border border-white/20">
+              <div class="h-12 sm:h-16 px-3.5 sm:px-4 py-2 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-lg border border-white/20">
                 <img
                   src={project.logo}
                   alt={`${project.client} Logo`}
-                  class="h-9 sm:h-11 w-auto object-contain"
+                  class="h-8 sm:h-11 w-auto object-contain"
                   loading="lazy"
                 />
               </div>
             )}
 
             <div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <h3 class="font-display font-black text-2xl sm:text-3xl text-white uppercase tracking-tight">
                   {project.client}
                 </h3>
-                <span class="px-2 py-0.5 rounded text-[9px] font-bold tracking-wider bg-[#D92323]/15 text-[#E62E2E] border border-[#D92323]/30 uppercase">
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold tracking-wider bg-[#D92323]/15 text-[#E62E2E] border border-[#D92323]/30 uppercase shrink-0">
                   VERIFIED SEO WORK
                 </span>
               </div>
