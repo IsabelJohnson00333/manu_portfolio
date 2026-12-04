@@ -129,6 +129,45 @@ export const projects: Project[] = [
     liveUrl: 'https://www.linkedin.com/in/minhaj-k-27ab08360/',
     metric: 'Bespoke Visual Asset',
     filterGroup: 'posters'
+  },
+  {
+    id: '05',
+    title: 'GRAVITY — EID AL ETIHAD (UAE NATIONAL DAY)',
+    category: 'FESTIVE & NATIONAL CAMPAIGN',
+    year: '2025',
+    client: 'Gravity Innovations',
+    description: 'UAE National Day (Eid Al Etihad, Dec 02) campaign poster for Gravity Innovations, blending Dubai landmarks including Burj Khalifa, Museum of the Future, and Al Fursan jets with UAE flag ribbon artwork.',
+    tags: ['UAE NATIONAL DAY', 'CAMPAIGN POSTER', 'BRAND DESIGN', 'SOCIAL MEDIA'],
+    poster: '/projects/gravity-uae-day.webp',
+    liveUrl: 'https://www.linkedin.com/in/minhaj-k-27ab08360/',
+    metric: 'UAE National Day Creative',
+    filterGroup: 'posters'
+  },
+  {
+    id: '06',
+    title: 'GRAVITY — MERRY CHRISTMAS',
+    category: 'SEASONAL BRAND CAMPAIGN',
+    year: '2025',
+    client: 'Gravity Innovations',
+    description: 'Warm, atmospheric Christmas greeting poster for Gravity Innovations pairing custom golden script lettering with dramatic editorial lighting and brand messaging.',
+    tags: ['FESTIVE DESIGN', 'TYPOGRAPHY', 'BRAND CAMPAIGN', 'SOCIAL POSTER'],
+    poster: '/projects/gravity-christmas.webp',
+    liveUrl: 'https://www.linkedin.com/in/minhaj-k-27ab08360/',
+    metric: 'Seasonal Brand Asset',
+    filterGroup: 'posters'
+  },
+  {
+    id: '07',
+    title: 'RESIDENTIAL CHRISTMAS CAMPAIGN',
+    category: 'REAL ESTATE HOLIDAY POSTER',
+    year: '2025',
+    client: 'Real Estate Holiday Campaign',
+    description: 'High-contrast festive real estate poster featuring Santa Claus atop an illuminated apartment building against a starry winter sky, crafted to evoke warmth, home, and seasonal engagement.',
+    tags: ['REAL ESTATE', 'HOLIDAY POSTER', 'COMPOSITE ART', 'AD CREATIVE'],
+    poster: '/projects/christmas-campaign.webp',
+    liveUrl: 'https://www.linkedin.com/in/minhaj-k-27ab08360/',
+    metric: 'Holiday Ad Creative',
+    filterGroup: 'posters'
   }
 ];
 

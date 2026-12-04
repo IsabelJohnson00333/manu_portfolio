@@ -4,11 +4,15 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
+  image?: string;
 }
 
 const {
-  title = "Minhaj K — Social Media Manager & SEO Specialist",
-  description = "Portfolio of Minhaj K, Digital Marketing Executive, SEO Specialist, Social Media Marketer & Video Editor based in Ajman, UAE."
+  title = "Minhaj K — Social Media Manager, SEO Specialist & Digital Marketer in UAE",
+  description = "Portfolio of Minhaj K, a results-driven Social Media Manager, SEO Specialist, Meta Ads Strategist & Video Editor based in Ajman, UAE. Scaling organic traffic and brand engagement.",
+  keywords = "Minhaj K, Social Media Manager UAE, SEO Specialist Ajman, Digital Marketing Executive Dubai, Meta Ads, CapCut Video Editor, Graphic Designer Portfolio, F9 Infotech SEO",
+  image = "/laptop-mockup.webp"
 } = Astro.props;
 ---
 
@@ -19,8 +23,29 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0A0A0A" />
+
+    <!-- Primary SEO Meta Tags -->
     <title>{title}</title>
+    <meta name="title" content={title} />
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Minhaj K" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Minhaj K Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
 
     <!-- Google Fonts Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
